@@ -3,13 +3,18 @@ import ProjectList from "./ProjectList.astro";
 import projects from "../../data/projects.json";
 ---
 
-<div
-    class="projects-container flex flex-col gap-2 relative overflow-hidden rounded-2xl p-4 -m-4"
+<section
+    class="projects-container relative w-full max-w-4xl mx-auto overflow-hidden flex flex-col items-center gap-4 pb-24 md:pb-32 2xl:pb-40"
 >
-    <div class="relative z-10 flex flex-col gap-2">
-        <h2 class="text-3xl 2xl:text-5xl font-black">Proyectos</h2>
-        <ProjectList projects={projects.projects} />
-        <ProjectList projects={projects.landings} />
+    <div class="relative z-10 flex flex-col items-center gap-4">
+        <h2
+            class="font-primary font-bold tracking-tight text-3xl md:text-4xl 2xl:text-6xl"
+        >
+            Proyectos<span class="text-[#D7D140]">.</span>
+        </h2>
+        <ProjectList
+            projects={[...projects.projects, ...projects.landings]}
+        />
     </div>
 
     <div class="toto-shiny-container">
@@ -19,11 +24,11 @@ import projects from "../../data/projects.json";
             alt="Toto Shiny popup"
         />
         <div
-            class="toto-shiny-dialog absolute z-50 pointer-events-none text-black text-[10px] 2xl:text-xs text-justify font-bold px-3 py-2 md:px-4 md:py-2 outline-[#D7D140] outline-4 outline-dashed bg-white drop-shadow-md"
+            class="toto-shiny-dialog absolute z-50 pointer-events-none text-black text-[10px] 2xl:text-xs text-left font-bold px-3 py-2 md:px-4 md:py-2 outline-[#D7D140] outline-4 outline-dashed bg-white drop-shadow-md"
         >
         </div>
     </div>
-</div>
+</section>
 
 <script>
     document.addEventListener("astro:page-load", () => {
@@ -51,7 +56,7 @@ import projects from "../../data/projects.json";
     .toto-shiny-container {
         position: absolute;
         bottom: -200px;
-        right: 0px;
+        right: 8%;
         width: 100px;
         z-index: 50;
         opacity: 0;
@@ -59,11 +64,6 @@ import projects from "../../data/projects.json";
         pointer-events: none;
     }
 
-    @media (min-width: 768px) {
-        .toto-shiny-container {
-            right: 10px;
-        }
-    }
     @media (min-width: 1536px) {
         .toto-shiny-container {
             width: 120px;

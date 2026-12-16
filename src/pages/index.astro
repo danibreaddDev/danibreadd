@@ -1,51 +1,42 @@
 ---
 import BaseLayout from "../layouts/baseLayout.astro";
-import Header from "../components/shared/Header.astro";
 import Socials from "../components/home/Socials.astro";
-import YearsExperience from "../components/home/YearsExperience.astro";
-import Presentation from "../components/home/Presentation.astro";
 import ProjectsCard from "../components/home/ProjectsCard.astro";
 ---
 
 <BaseLayout title="Daniel Pamblanco Mestre | Desarrollador Web">
-  <div class="h-1/2 w-full">
-    <svg
-      width="100%"
-      height="100%"
-      viewBox="0 0 100 25"
-      preserveAspectRatio="none"
-      class="fill-[#D7D140]"
+  <div
+    class="my-auto w-full flex flex-col items-center text-center gap-8 md:gap-10 py-10 text-[#111111]"
+  >
+    <h1
+      class="font-primary font-bold tracking-tighter leading-none text-6xl sm:text-7xl md:text-8xl lg:text-9xl 2xl:text-[11rem]"
     >
-      <text
-        x="0"
-        y="21"
-        font-weight="900"
-        font-size="24"
-        textLength="100"
-        lengthAdjust="spacingAndGlyphs"
-        class="uppercase">DANIBREADD</text
+      Danibreadd<span class="text-[#D7D140]">.</span>
+    </h1>
+
+    <Socials />
+
+    <ProjectsCard />
+
+    <blockquote class="relative max-w-2xl px-6 md:px-10">
+      <span
+        aria-hidden="true"
+        class="absolute -top-6 md:-top-10 left-1/2 -translate-x-1/2 font-primary font-bold leading-none text-6xl md:text-8xl text-[#D7D140]"
+        >“</span
       >
-    </svg>
-  </div>
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-2 h-full">
-    <div
-      class="col-span-1 h-64 md:h-full bg-cover bg-center md:bg-bottom bg-no-repeat bg-[url('/images/portada.jpg')]"
-    >
-    </div>
-    <div
-      class="col-span-2 grid grid-cols-1 lg:grid-cols-2 gap-5 h-full uppercase"
-    >
-      <div class="grid grid-cols-1 md:gap-2 gap-5 text-white">
-        <Presentation
-          title="Sobre mi"
-          description="Soy Dani,programador Frontend y llevo unos años trabajando en el mundo de la programación web. Fuera del curro tampoco paro, me mola codear en mis ratos libres y no me callo ni bajo el agua, de ahi mi pokemon favorito, totodile :)."
-        />
-        <ProjectsCard />
-      </div>
-      <div class="text-white grid grid-cols-1">
-        <Socials />
-        <YearsExperience years={2} href="#sobre-mi" />
-      </div>
-    </div>
+      <p
+        class="relative font-primary italic text-pretty text-base md:text-xl 2xl:text-2xl leading-relaxed text-[#111111]"
+      >
+        26 años y 2 en el mundo de la programación, picando código dentro y
+        fuera del curro. Entreno casi a diario y me lo llevo a todo lo demás:
+        cada día un poco mejor que ayer, como programador y como persona.
+      </p>
+    </blockquote>
+
+    <img
+      src="/images/cookie_for_totodile.png"
+      class="w-28 md:w-48 2xl:w-64 pointer-events-none drop-shadow-lg"
+      alt="Totodile con una galleta"
+    />
   </div>
 </BaseLayout>

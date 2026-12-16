@@ -1,31 +1,48 @@
 ---
+import { ArrowUpRight } from "@lucide/astro";
+
 interface Props {
   projects: { title: string; url: string; description?: string }[];
 }
 const { projects } = Astro.props;
 ---
 
-<div class="flex flex-row flex-wrap items-center gap-5">
+<div class="flex flex-row flex-wrap justify-center items-center gap-2 md:gap-3">
   {
     projects.map((project) => (
       <a
         href={project.url}
         target="_blank"
-        class="text-justify text-[12px] 2xl:text-lg project-link group"
+        class="project-link group text-[12px] md:text-sm 2xl:text-lg"
         data-desc={project.description}
       >
-        {project.title}
+        <span>{project.title}</span>
+        <ArrowUpRight
+          size={18}
+          class="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+        />
       </a>
     ))
   }
 </div>
-<style scoped>
+<style>
   .project-link {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: 9999px;
+    border: 1px solid #e5e7eb;
+    background-color: #ffffff;
+    color: #111111;
     cursor: pointer;
     text-decoration: none;
+    transition:
+      background-color 0.2s,
+      transform 0.2s;
   }
   .project-link:hover {
-    text-decoration: underline dashed;
-    text-underline-offset: 4px;
+    background-color: #e5e7eb;
+    transform: translateY(-2px);
   }
 </style>

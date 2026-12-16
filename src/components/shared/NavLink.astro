@@ -1,0 +1,49 @@
+---
+import { ArrowLeft, ArrowRight } from "@lucide/astro";
+
+interface Props {
+  href: string;
+  label: string;
+  /** "back" pone la flecha a la izquierda; "forward", a la derecha. */
+  direction?: "back" | "forward";
+  class?: string;
+}
+const { href, label, direction = "forward", class: className = "" } =
+  Astro.props;
+const isBack = direction === "back";
+---
+
+<a
+  href={href}
+  class:list={[
+    "group inline-flex items-center gap-2 font-primary text-[11px] md:text-xs 2xl:text-sm font-medium uppercase tracking-[0.25em] text-[#111111]",
+    className,
+  ]}
+>
+  {
+    isBack && (
+      <ArrowLeft
+        size={14}
+        stroke-width={1.5}
+        class="transition-transform duration-300 group-hover:-translate-x-1"
+      />
+    )
+  }
+  <span class="relative py-1">
+    {label}
+    <span
+      class:list={[
+        "absolute left-0 bottom-0 h-px w-full bg-current scale-x-0 transition-transform duration-300 ease-out group-hover:scale-x-100",
+        isBack ? "origin-right" : "origin-left",
+      ]}></span>
+  </span>
+  {
+    !isBack && (
+      <ArrowRight
+        size={14}
+        stroke-width={1.5}
+        class="transition-transform duration-300 group-hover:translate-x-1"
+      />
+    )
+  }
+</a>

@@ -1,11 +1,12 @@
 ---
 import "../styles/global.css";
 import CommonHead from "../components/shared/CommonHead.astro";
-import { Video } from "@lucide/astro/icons";
+import NavLink from "../components/shared/NavLink.astro";
 interface Props {
   title: string;
 }
 const { title } = Astro.props;
+const isVideosPage = Astro.url.pathname.startsWith("/videos");
 ---
 
 <html lang="es" transition:animate="fade">
@@ -25,34 +26,21 @@ const { title } = Astro.props;
     <title>{title}</title>
   </head>
   <body>
-    <main class="min-h-screen font-tertiary overflow-hidden">
-      <div class="relative flex flex-col justify-center items-center h-screen">
+    <main class="min-h-screen font-tertiary overflow-x-hidden">
+      <div class="relative flex flex-col items-center min-h-screen py-[7.5vh]">
         <div
-          class="relative w-full md:max-w-[80%] min-w-[95%] md:min-w-[80%] h-[85vh]"
+          class="relative w-full md:max-w-[80%] min-w-[95%] md:min-w-[80%] min-h-[85vh]"
         >
-          <a
-            href="/videos"
-            class="group absolute px-5 py-2 flex flex-row items-center gap-3 bg-white rounded-full text-xs 2xl:text-3xl uppercase right-2 -top-2 z-20 text-black md:-right-8 outline-4 outline-dashed rotate-12"
-            ><Video
-              class="transition-all duration-300 group-hover:scale-110 group-hover:-rotate-12 size-8 md:size-16 2xl:size-28"
-            /><span class="hidden md:flex font-black">videos</span></a
-          >
-          <!-- Imágenes en las esquinas -->
-          <img
-            src="/images/cookie_for_totodile.png"
-            class="absolute -top-8 -left-2 md:-top-26 md:-left-20 w-20 md:w-64 z-20 pointer-events-none drop-shadow-lg"
-            alt="Totodile Cookie"
-          />
-          <img
-            src="/images/mudkip_swag.png"
-            class="absolute -bottom-8 -right-6 md:-bottom-20 md:-right-32 w-20 md:w-64 z-20 pointer-events-none drop-shadow-lg"
-            alt="Mudkip Swag"
-          />
-
-          <!-- Contenedor Negro -->
-          <div
-            class="w-full h-full flex flex-col border-gray-300 md:rounded-2xl bg-[#111111] p-6 overflow-y-auto overflow-x-hidden"
-          >
+          {
+            !isVideosPage && (
+              <NavLink
+                href="/videos"
+                label="Vídeos"
+                class="absolute top-0 right-6 z-20"
+              />
+            )
+          }
+          <div class="w-full min-h-[85vh] flex flex-col p-6">
             <slot />
           </div>
         </div>
